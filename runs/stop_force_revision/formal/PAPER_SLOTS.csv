@@ -1,0 +1,144 @@
+slot,model,condition,training_protocol,metric,unit,mean,seed_sd,seed_count,run_count,scenes_per_run,records_per_condition
+E1.1a,Audio TCN,nominal,joint,NRMSE_pct,%,0.27729750110904766,0.013681751938047798,5,5,4096,12288
+E1.1b,Audio TCN,nominal,joint,peak_MAE_mN,mN,1.8996212398633396,0.10413935233256033,5,5,4096,12288
+E1.1c,Audio TCN,shift5,joint,NRMSE_pct,%,0.27566230096518618,0.014375270139156774,5,5,4096,12288
+E1.1d,Audio TCN,shift5,joint,peak_MAE_mN,mN,1.9054870509232082,0.12678379525402017,5,5,4096,12288
+E1.2a,Causal TCN,nominal,joint,NRMSE_pct,%,0.47542137037159871,0.003756354518886151,5,5,4096,12288
+E1.2b,Causal TCN,nominal,joint,peak_MAE_mN,mN,2.5339257612358788,0.041202204228755049,5,5,4096,12288
+E1.2c,Causal TCN,shift5,joint,NRMSE_pct,%,0.48075703174738649,0.0038034575237652414,5,5,4096,12288
+E1.2d,Causal TCN,shift5,joint,peak_MAE_mN,mN,2.4988171159445001,0.053038535274990771,5,5,4096,12288
+E1.3a,Position-only spline,nominal,joint,NRMSE_pct,%,84.208817530850382,,0,1,4096,12288
+E1.3b,Position-only spline,nominal,joint,peak_MAE_mN,mN,751.94647624933361,,0,1,4096,12288
+E1.3c,Position-only spline,shift5,joint,NRMSE_pct,%,84.325664264442182,,0,1,4096,12288
+E1.3d,Position-only spline,shift5,joint,peak_MAE_mN,mN,753.00044938921815,,0,1,4096,12288
+E1.4a,1 kHz mechanics with fixed 1.2 N weak preload prior,nominal,joint,NRMSE_pct,%,0.2162698397233612,,0,1,4096,12288
+E1.4b,1 kHz mechanics with fixed 1.2 N weak preload prior,nominal,joint,peak_MAE_mN,mN,2.0956676647377526,,0,1,4096,12288
+E1.4c,1 kHz mechanics with fixed 1.2 N weak preload prior,shift5,joint,NRMSE_pct,%,0.21790390504544352,,0,1,4096,12288
+E1.4d,1 kHz mechanics with fixed 1.2 N weak preload prior,shift5,joint,peak_MAE_mN,mN,2.0049712717688375,,0,1,4096,12288
+E1.5a,Multimodal TCN (absolute encoder compression),nominal,joint,NRMSE_pct,%,0.16010853955564838,0.0098479851641633115,5,5,4096,12288
+E1.5b,Multimodal TCN (absolute encoder compression),nominal,joint,peak_MAE_mN,mN,1.0663111267300949,0.066626320996604316,5,5,4096,12288
+E1.5c,Multimodal TCN (absolute encoder compression),shift5,joint,NRMSE_pct,%,0.15841171125306658,0.0080018367343482142,5,5,4096,12288
+E1.5d,Multimodal TCN (absolute encoder compression),shift5,joint,peak_MAE_mN,mN,1.0491805985414717,0.061985070128287467,5,5,4096,12288
+E1.6a,Hybrid (100 Hz mechanics + residual TCN),nominal,joint,NRMSE_pct,%,0.039503909058230015,0.00082188425858916944,5,5,4096,12288
+E1.6b,Hybrid (100 Hz mechanics + residual TCN),nominal,joint,peak_MAE_mN,mN,0.32411910166653485,0.0038254625670800894,5,5,4096,12288
+E1.6c,Hybrid (100 Hz mechanics + residual TCN),shift5,joint,NRMSE_pct,%,0.039926937786161076,0.00080841577563280629,5,5,4096,12288
+E1.6d,Hybrid (100 Hz mechanics + residual TCN),shift5,joint,peak_MAE_mN,mN,0.3227250456499563,0.0074658126539766129,5,5,4096,12288
+E1.1e,Audio TCN,nominal,joint,NRMSE_seed_sample_SD,percentage points,0.013681751938047798,,5,5,4096,12288
+control.1kHz_without_prior.nominal,1 kHz mechanics without preload prior,nominal,joint,NRMSE_pct,%,0.26317666534803358,,0,1,4096,12288
+control.1kHz_without_prior.shift5,1 kHz mechanics without preload prior,shift5,joint,NRMSE_pct,%,0.25872213155993545,,0,1,4096,12288
+E2.0b,Audio TCN,nominal,legacy_fixed_lr,delta_NRMSE_pct,%,0.78026995295530688,0.15319958439832757,3,3,4096,12288
+E2.0d,100 Hz mechanics,nominal,legacy_fixed_lr,delta_NRMSE_pct,%,0.35577616421449926,,0,1,4096,12288
+E2.0f,Multimodal TCN (absolute encoder compression),nominal,joint,delta_NRMSE_pct,%,0.31846830940480364,0.027313980450515377,5,5,4096,12288
+E2.1a,Audio TCN,masked,masked,NRMSE_pct,%,0.37116293782028031,0.0055896949896342869,3,3,4096,12288
+E2.1b,Audio TCN,masked,masked,delta_NRMSE_pct,%,0.90551180793091868,0.027089449412207287,3,3,4096,12288
+E2.1c,100 Hz mechanics,masked,masked,NRMSE_pct,%,0.42401549984193115,,0,1,4096,12288
+E2.1d,100 Hz mechanics,masked,masked,delta_NRMSE_pct,%,0.3484576064935927,,0,1,4096,12288
+E2.1e,Multimodal TCN (absolute encoder compression),masked,masked,NRMSE_pct,%,0.170198267594867,0.011220549249242954,5,5,4096,12288
+E2.1f,Multimodal TCN (absolute encoder compression),masked,masked,delta_NRMSE_pct,%,0.34299624585820387,0.035688613680307811,5,5,4096,12288
+E2.2a,Audio TCN,equilibrium,equilibrium,NRMSE_pct,%,42.085076266177339,0.038019726241676335,3,3,4096,12288
+E2.2b,Audio TCN,equilibrium,equilibrium,delta_NRMSE_pct,%,6.8397739421770867,0.57165099940575137,3,3,4096,12288
+E2.2c,100 Hz mechanics,equilibrium,equilibrium,NRMSE_pct,%,0.56166301838781407,,0,1,4096,12288
+E2.2d,100 Hz mechanics,equilibrium,equilibrium,delta_NRMSE_pct,%,0.33030693146495405,,0,1,4096,12288
+E2.2e,Multimodal TCN (absolute encoder compression),equilibrium,equilibrium,NRMSE_pct,%,0.46345440043802394,0.021005225428581051,5,5,4096,12288
+E2.2f,Multimodal TCN (absolute encoder compression),equilibrium,equilibrium,delta_NRMSE_pct,%,0.95934113615482119,0.02669268755473328,5,5,4096,12288
+E3.1a,Audio TCN,single,joint,NRMSE_pct,%,2.0158884053041342,0.11945932586955711,5,5,4096,12288
+E3.1b,Audio TCN,single,joint,peak_MAE_mN,mN,20.459031953942052,1.4369399794305888,5,5,4096,12288
+E3.1c,100 Hz mechanics,single,joint,NRMSE_pct,%,0.33018126492588185,,0,1,4096,12288
+E3.1d,100 Hz mechanics,single,joint,peak_MAE_mN,mN,3.5384796307577431,,0,1,4096,12288
+E3.1e,Hybrid (100 Hz mechanics + residual TCN),single,joint,NRMSE_pct,%,0.15853741915145844,0.004360281502966119,5,5,4096,12288
+E3.1f,Hybrid (100 Hz mechanics + residual TCN),single,joint,peak_MAE_mN,mN,1.7519239278044563,0.085303623214727842,5,5,4096,12288
+E3.2a,Audio TCN,hold,joint,NRMSE_pct,%,56.155899321119669,1.0403511921891528,5,5,4096,12288
+E3.2b,Audio TCN,hold,joint,peak_MAE_mN,mN,421.03712993945646,11.691760213625514,5,5,4096,12288
+E3.2c,100 Hz mechanics,hold,joint,NRMSE_pct,%,0.96779579078245626,,0,1,4096,12288
+E3.2d,100 Hz mechanics,hold,joint,peak_MAE_mN,mN,10.215989187903091,,0,1,4096,12288
+E3.2e,Hybrid (100 Hz mechanics + residual TCN),hold,joint,NRMSE_pct,%,0.80573044316889342,0.010478605895441129,5,5,4096,12288
+E3.2f,Hybrid (100 Hz mechanics + residual TCN),hold,joint,peak_MAE_mN,mN,8.7877467526898982,0.12710361226096312,5,5,4096,12288
+E3.3a,Audio TCN,ramp,joint,NRMSE_pct,%,33.728286668981809,1.2851854077392941,5,5,4096,12288
+E3.3b,Audio TCN,ramp,joint,peak_MAE_mN,mN,139.47177405740749,11.830023958054831,5,5,4096,12288
+E3.3c,100 Hz mechanics,ramp,joint,NRMSE_pct,%,0.58503590523472093,,0,1,4096,12288
+E3.3d,100 Hz mechanics,ramp,joint,peak_MAE_mN,mN,5.4015599016565838,,0,1,4096,12288
+E3.3e,Hybrid (100 Hz mechanics + residual TCN),ramp,joint,NRMSE_pct,%,0.47189712138105833,0.042638854227496151,5,5,4096,12288
+E3.3f,Hybrid (100 Hz mechanics + residual TCN),ramp,joint,peak_MAE_mN,mN,3.359621922330311,0.39035063773070172,5,5,4096,12288
+E4.0a,Audio TCN,nominal,nominal,NRMSE_pct,%,0.34504847973660646,0.010187534151693734,5,5,4096,12288
+E4.0b,Audio TCN,nominal,nominal,peak_MAE_mN,mN,1.9448434235528143,0.082384855958309688,5,5,4096,12288
+E4.0c,100 Hz mechanics,nominal,nominal,NRMSE_pct,%,0.45511166986686868,,0,1,4096,12288
+E4.0d,100 Hz mechanics,nominal,nominal,peak_MAE_mN,mN,3.9592659644161734,,0,1,4096,12288
+E4.0e,Hybrid (100 Hz mechanics + residual TCN),nominal,nominal,NRMSE_pct,%,0.050282618297079605,0.001705626909047917,5,5,4096,12288
+E4.0f,Hybrid (100 Hz mechanics + residual TCN),nominal,nominal,peak_MAE_mN,mN,0.42730617181708441,0.01975849808411672,5,5,4096,12288
+E4.1a,Audio TCN,shift2p5,nominal,NRMSE_pct,%,1.5817363910797713,0.019227162132691308,5,5,4096,12288
+E4.1b,Audio TCN,shift2p5,nominal,peak_MAE_mN,mN,24.801509621708352,0.37048258478878365,5,5,4096,12288
+E4.1c,100 Hz mechanics,shift2p5,nominal,NRMSE_pct,%,3.0024129248923384,,0,1,4096,12288
+E4.1d,100 Hz mechanics,shift2p5,nominal,peak_MAE_mN,mN,30.845547017330947,,0,1,4096,12288
+E4.1e,Hybrid (100 Hz mechanics + residual TCN),shift2p5,nominal,NRMSE_pct,%,3.2095089092621016,0.024115657361347357,5,5,4096,12288
+E4.1f,Hybrid (100 Hz mechanics + residual TCN),shift2p5,nominal,peak_MAE_mN,mN,33.775523966566311,0.33976656229848595,5,5,4096,12288
+E4.2a,Audio TCN,shift5,nominal,NRMSE_pct,%,2.9719138832274918,0.030121944073544182,5,5,4096,12288
+E4.2b,Audio TCN,shift5,nominal,peak_MAE_mN,mN,47.712115369116248,0.54405801476250704,5,5,4096,12288
+E4.2c,100 Hz mechanics,shift5,nominal,NRMSE_pct,%,5.9841174205839147,,0,1,4096,12288
+E4.2d,100 Hz mechanics,shift5,nominal,peak_MAE_mN,mN,62.69853681442315,,0,1,4096,12288
+E4.2e,Hybrid (100 Hz mechanics + residual TCN),shift5,nominal,NRMSE_pct,%,6.1566727730857345,0.033768105110708768,5,5,4096,12288
+E4.2f,Hybrid (100 Hz mechanics + residual TCN),shift5,nominal,peak_MAE_mN,mN,64.89439829601902,0.47187044390324795,5,5,4096,12288
+E4.3a,Audio TCN,shift10,nominal,NRMSE_pct,%,5.4857795220479106,0.049840391381382583,5,5,4096,12288
+E4.3b,Audio TCN,shift10,nominal,peak_MAE_mN,mN,88.866987017293781,0.77697051520481852,5,5,4096,12288
+E4.3c,100 Hz mechanics,shift10,nominal,NRMSE_pct,%,11.368379584883888,,0,1,4096,12288
+E4.3d,100 Hz mechanics,shift10,nominal,peak_MAE_mN,mN,119.90328634662249,,0,1,4096,12288
+E4.3e,Hybrid (100 Hz mechanics + residual TCN),shift10,nominal,NRMSE_pct,%,11.470709024939712,0.048566675640967845,5,5,4096,12288
+E4.3f,Hybrid (100 Hz mechanics + residual TCN),shift10,nominal,peak_MAE_mN,mN,121.15065374722062,0.38094875237467768,5,5,4096,12288
+E4.4a,Audio TCN,jitter,nominal,NRMSE_pct,%,1.9223158356457677,0.0092329200384454278,5,5,4096,12288
+E4.4b,Audio TCN,jitter,nominal,peak_MAE_mN,mN,25.484827919475116,0.09981953245367442,5,5,4096,12288
+E4.4c,100 Hz mechanics,jitter,nominal,NRMSE_pct,%,4.4079462329884214,,0,1,4096,12288
+E4.4d,100 Hz mechanics,jitter,nominal,peak_MAE_mN,mN,44.104162205864434,,0,1,4096,12288
+E4.4e,Hybrid (100 Hz mechanics + residual TCN),jitter,nominal,NRMSE_pct,%,4.3841780277944435,0.0025424023926910195,5,5,4096,12288
+E4.4f,Hybrid (100 Hz mechanics + residual TCN),jitter,nominal,peak_MAE_mN,mN,44.012426596600513,0.061802295685198232,5,5,4096,12288
+E5.0a,Audio TCN,nominal,joint,NRMSE_pct,%,0.27729750110904766,0.013681751938047798,5,5,4096,12288
+E5.0b,Audio TCN,nominal,joint,peak_MAE_mN,mN,1.8996212398633396,0.10413935233256033,5,5,4096,12288
+E5.0c,100 Hz mechanics,nominal,joint,NRMSE_pct,%,0.45511166986686868,,0,1,4096,12288
+E5.0d,100 Hz mechanics,nominal,joint,peak_MAE_mN,mN,3.9592659644161734,,0,1,4096,12288
+E5.0e,Hybrid (100 Hz mechanics + residual TCN),nominal,joint,NRMSE_pct,%,0.039503909058230015,0.00082188425858916944,5,5,4096,12288
+E5.0f,Hybrid (100 Hz mechanics + residual TCN),nominal,joint,peak_MAE_mN,mN,0.32411910166653485,0.0038254625670800894,5,5,4096,12288
+E5.1a,Audio TCN,snr40,joint,NRMSE_pct,%,0.30585903419183574,0.015491102673366463,5,5,4096,12288
+E5.1b,Audio TCN,snr40,joint,peak_MAE_mN,mN,2.4222626797078775,0.12557103048040677,5,5,4096,12288
+E5.1c,100 Hz mechanics,snr40,joint,NRMSE_pct,%,0.72153439972,,0,1,4096,12288
+E5.1d,100 Hz mechanics,snr40,joint,peak_MAE_mN,mN,5.3984161932021335,,0,1,4096,12288
+E5.1e,Hybrid (100 Hz mechanics + residual TCN),snr40,joint,NRMSE_pct,%,0.5473306648515146,0.0069943343018806997,5,5,4096,12288
+E5.1f,Hybrid (100 Hz mechanics + residual TCN),snr40,joint,peak_MAE_mN,mN,3.3699141116812767,0.07267280325235452,5,5,4096,12288
+E5.2a,Audio TCN,snr30,joint,NRMSE_pct,%,0.48107294826645486,0.031844151549036477,5,5,4096,12288
+E5.2b,Audio TCN,snr30,joint,peak_MAE_mN,mN,4.908883816096929,0.39735208819811585,5,5,4096,12288
+E5.2c,100 Hz mechanics,snr30,joint,NRMSE_pct,%,0.73872489698992405,,0,1,4096,12288
+E5.2d,100 Hz mechanics,snr30,joint,peak_MAE_mN,mN,5.5595467274542898,,0,1,4096,12288
+E5.2e,Hybrid (100 Hz mechanics + residual TCN),snr30,joint,NRMSE_pct,%,0.59484613583185997,0.013581158932234907,5,5,4096,12288
+E5.2f,Hybrid (100 Hz mechanics + residual TCN),snr30,joint,peak_MAE_mN,mN,3.8259064992113694,0.14503307048517397,5,5,4096,12288
+E5.3a,Audio TCN,snr20,joint,NRMSE_pct,%,1.3066368292879593,0.071520048086429588,5,5,4096,12288
+E5.3b,Audio TCN,snr20,joint,peak_MAE_mN,mN,14.996056171366936,1.1393688783306513,5,5,4096,12288
+E5.3c,100 Hz mechanics,snr20,joint,NRMSE_pct,%,0.86905709721103519,,0,1,4096,12288
+E5.3d,100 Hz mechanics,snr20,joint,peak_MAE_mN,mN,6.7381024030813226,,0,1,4096,12288
+E5.3e,Hybrid (100 Hz mechanics + residual TCN),snr20,joint,NRMSE_pct,%,0.81906348661313777,0.017170683257087507,5,5,4096,12288
+E5.3f,Hybrid (100 Hz mechanics + residual TCN),snr20,joint,peak_MAE_mN,mN,5.9599529350331721,0.23628949671938676,5,5,4096,12288
+E5.4a,Audio TCN,snr10,joint,NRMSE_pct,%,3.9144040249602163,0.90849925994981839,5,5,4096,12288
+E5.4b,Audio TCN,snr10,joint,peak_MAE_mN,mN,40.406701845737778,6.6497812410645007,5,5,4096,12288
+E5.4c,100 Hz mechanics,snr10,joint,NRMSE_pct,%,1.5671609656891592,,0,1,4096,12288
+E5.4d,100 Hz mechanics,snr10,joint,peak_MAE_mN,mN,12.989494881670261,,0,1,4096,12288
+E5.4e,Hybrid (100 Hz mechanics + residual TCN),snr10,joint,NRMSE_pct,%,1.7011192160645439,0.081532274600348023,5,5,4096,12288
+E5.4f,Hybrid (100 Hz mechanics + residual TCN),snr10,joint,peak_MAE_mN,mN,13.64308909590666,0.58356589339713649,5,5,4096,12288
+legacy.audio_fixed_lr.nominal.NRMSE_pct,Legacy fixed-LR Audio TCN,nominal,nominal 6624 + shift5 6144 records; fixed LR; validation early stopping,NRMSE_pct,%,0.37616936562291459,0.055643697247609182,3,3,4096,12288
+legacy.audio_fixed_lr.nominal.peak_MAE_mN,Legacy fixed-LR Audio TCN,nominal,nominal 6624 + shift5 6144 records; fixed LR; validation early stopping,peak_MAE_mN,mN,2.632496897907302,0.47148440820847703,3,3,4096,12288
+legacy.audio_fixed_lr.nominal.delta_NRMSE_pct,Legacy fixed-LR Audio TCN,nominal,nominal 6624 + shift5 6144 records; fixed LR; validation early stopping,delta_NRMSE_pct,%,0.78026995295530688,0.15319958439832751,3,3,4096,12288
+legacy.audio_fixed_lr.shift5.NRMSE_pct,Legacy fixed-LR Audio TCN,shift5,nominal 6624 + shift5 6144 records; fixed LR; validation early stopping,NRMSE_pct,%,0.3734587039401876,0.051468925471316852,3,3,4096,12288
+legacy.audio_fixed_lr.shift5.peak_MAE_mN,Legacy fixed-LR Audio TCN,shift5,nominal 6624 + shift5 6144 records; fixed LR; validation early stopping,peak_MAE_mN,mN,2.6684932106743737,0.45266566517964385,3,3,4096,12288
+legacy.audio_fixed_lr.shift5.delta_NRMSE_pct,Legacy fixed-LR Audio TCN,shift5,nominal 6624 + shift5 6144 records; fixed LR; validation early stopping,delta_NRMSE_pct,%,0.77074187241595016,0.15148617342539725,3,3,4096,12288
+legacy.mechanics_100Hz_dual.nominal.NRMSE_pct,Legacy 100 Hz mechanics,nominal,archived condition-specific 6624-record calibration,NRMSE_pct,%,0.45511165199536346,,0,1,4096,12288
+legacy.mechanics_100Hz_dual.nominal.peak_MAE_mN,Legacy 100 Hz mechanics,nominal,archived condition-specific 6624-record calibration,peak_MAE_mN,mN,3.9592656830791451,,0,1,4096,12288
+legacy.mechanics_100Hz_dual.nominal.delta_NRMSE_pct,Legacy 100 Hz mechanics,nominal,archived condition-specific 6624-record calibration,delta_NRMSE_pct,%,0.3557761642144992,,0,1,4096,12288
+legacy.mechanics_100Hz_dual.shift5.NRMSE_pct,Legacy 100 Hz mechanics,shift5,archived condition-specific 6624-record calibration,NRMSE_pct,%,0.54000368693647771,,0,1,4096,12288
+legacy.mechanics_100Hz_dual.shift5.peak_MAE_mN,Legacy 100 Hz mechanics,shift5,archived condition-specific 6624-record calibration,peak_MAE_mN,mN,4.8638496567339891,,0,1,4096,12288
+legacy.mechanics_100Hz_dual.shift5.delta_NRMSE_pct,Legacy 100 Hz mechanics,shift5,archived condition-specific 6624-record calibration,delta_NRMSE_pct,%,0.40671435139014583,,0,1,4096,12288
+legacy.mechanics_100Hz_pure6144.shift5.NRMSE_pct,"Archived 100 Hz mechanics, 6144 shifted calibration",shift5,shift5 6144 records only,NRMSE_pct,%,0.45157630987249353,,0,1,4096,12288
+legacy.mechanics_100Hz_pure6144.shift5.peak_MAE_mN,"Archived 100 Hz mechanics, 6144 shifted calibration",shift5,shift5 6144 records only,peak_MAE_mN,mN,3.819143574219197,,0,1,4096,12288
+legacy.mechanics_100Hz_pure6144.shift5.delta_NRMSE_pct,"Archived 100 Hz mechanics, 6144 shifted calibration",shift5,shift5 6144 records only,delta_NRMSE_pct,%,0.35633402566114675,,0,1,4096,12288
+formal.mechanics_100Hz.nominal.NRMSE_pct,Formal 100 Hz basic mechanics,nominal,nominal 6624 or shift5 6144 condition-specific calibration,NRMSE_pct,%,0.45511166986686868,,0,1,4096,12288
+formal.mechanics_100Hz.nominal.peak_MAE_mN,Formal 100 Hz basic mechanics,nominal,nominal 6624 or shift5 6144 condition-specific calibration,peak_MAE_mN,mN,3.9592659644161734,,0,1,4096,12288
+formal.mechanics_100Hz.nominal.delta_NRMSE_pct,Formal 100 Hz basic mechanics,nominal,nominal 6624 or shift5 6144 condition-specific calibration,delta_NRMSE_pct,%,0.3557761644010155,,0,1,4096,12288
+formal.mechanics_100Hz.shift5.NRMSE_pct,Formal 100 Hz basic mechanics,shift5,nominal 6624 or shift5 6144 condition-specific calibration,NRMSE_pct,%,0.45157630882347349,,0,1,4096,12288
+formal.mechanics_100Hz.shift5.peak_MAE_mN,Formal 100 Hz basic mechanics,shift5,nominal 6624 or shift5 6144 condition-specific calibration,peak_MAE_mN,mN,3.8191433898949358,,0,1,4096,12288
+formal.mechanics_100Hz.shift5.delta_NRMSE_pct,Formal 100 Hz basic mechanics,shift5,nominal 6624 or shift5 6144 condition-specific calibration,delta_NRMSE_pct,%,0.35633402858798091,,0,1,4096,12288
+control.1kHz_without_prior.peak.nominal,1 kHz mechanics without preload prior,nominal,joint,peak_MAE_mN,mN,2.5296578241977898,,0,1,4096,12288
+control.1kHz_without_prior.peak.shift5,1 kHz mechanics without preload prior,shift5,joint,peak_MAE_mN,mN,2.3815168436461369,,0,1,4096,12288

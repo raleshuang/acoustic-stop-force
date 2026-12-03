@@ -1,0 +1,13 @@
+\section{Discussion and Limitations}
+
+\subsection{Reconciling Accuracy, Observability, and Hybrid Regimes}
+Our results replace an apparent paradox---offline TCNs winning on global curves versus mechanics winning on local offsets---with a unified physical picture. End-to-end audio networks excel on repetitive, fixed-preload cycles by bypassing 100\,\Hz\ spline differentiation and exploiting the two-pulse manifold, yet zero-sum acoustics prevent scale recovery under arbitrary static equilibrium and degrade sharply on unfamiliar waveforms. Conversely, contact-mechanics inversion tracks local 0.08\,\N\ changes cleanly and generalizes across loading shapes, but suffers from cubic-spline aliasing at 100\,\Hz.
+
+Pairing the 100\,\Hz\ solver with a 71,665-parameter residual TCN (Hybrid) resolves this trade-off when calibrated: using 100\,\Hz\ feedback, Hybrid cuts 100\,\Hz\ mechanics NRMSE by 11.5$\times$ (0.0395\% vs.\ 0.4551\%) and outperforms 1\,\kHz+prior mechanics by 5.5$\times$, while preserving generalization across all OOD waveforms (E3). Table~\ref{tab:guide} distills E4 and E5 into practical virtual-sensing rules: monitoring normalized acoustic mismatch $\|A-\hat{A}_{\text{mech}}\|_2 / (\sqrt{8000}\,s_A)$ triggers modal recalibration before drift accumulates, while residual gating or noise-augmented training remain natural extensions below 20\,\dB.
+
+\subsection{Limitations and Future Physical Validation}
+\label{sec:limits}
+Several boundaries restrict direct physical transfer. First, the contact model is 1-D linear-viscoelastic ($w = \mathbf{1}_{x>0}\max(kx+c\dot{x},0)$) with synthetic three-mode linear acoustic paths, and in E1--E3 mechanics shares the generator's contact and modal form (E4--E5 probe mismatch and noise); physical stops exhibit nonlinear Hertzian/Hunt--Crossley contact ($w \propto x^{3/2}$)~\cite{hunt1975coefficient}, load-dependent stiffening, and micro-slip. Second, the local $\pm 0.08$\,\N\ differential test in Section~\ref{sec:local} was evaluated for 100\,\Hz\ mechanics versus standalone Audio TCN; extending local perturbation tracking to 1\,\kHz\ and Hybrid estimators remains useful. Third, causal streaming establishes zero audio look-ahead and chunk invariance, not wall-clock latency including buffering and compute time. Validating this hybrid framework on a benchtop fixture with a contact microphone and load cell remains next.
+
+\section*{Data and Code Availability}
+Simulation code, calibration and training scripts, model checkpoints, and evaluation results are publicly available at \url{https://github.com/raleshuang/acoustic-stop-force}.

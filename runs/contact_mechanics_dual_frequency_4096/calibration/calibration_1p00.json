@@ -1,0 +1,37 @@
+{
+  "condition_ratio": 1.0,
+  "training_scenes": 2208,
+  "training_records": 6624,
+  "original_records": 480,
+  "expanded_records": 6144,
+  "fields": [
+    "trajectory",
+    "pusher_force",
+    "mixed_audio"
+  ],
+  "method": "Integral dynamics fit on training (x, h) followed by 6-coefficient linear least-squares fit of pusher and stop modal weights to mixed audio.",
+  "basis_frequency_Hz": [
+    110.0,
+    180.0,
+    290.0
+  ],
+  "weights": [
+    [
+      1.016280741670005,
+      0.6067454753936985,
+      0.26600118287229174
+    ],
+    [
+      0.6959395645264709,
+      0.9601591521114513,
+      0.34328470098770963
+    ]
+  ],
+  "audio_rms": 0.00011286254957447911,
+  "trajectory_rms_about_X0": 0.0023219741878986637,
+  "pusher_force_rms_about_F0_event": 0.23758531228813085,
+  "mean_contact_fit_rms_residual": 1.7227608880979804e-07,
+  "max_contact_fit_rms_residual": 1.7524666769807616e-06,
+  "mean_fitted_k": 383.6730112077738,
+  "mean_fitted_c": 3.525153515246674
+}

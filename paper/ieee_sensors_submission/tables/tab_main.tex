@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\caption{In-distribution test errors (E1) across 4,096 paired scenarios. Curve error is NRMSE (\%) and peak error is MAE (\mN). Learning rows report mean $\pm$ cross-seed standard deviation. Best values per column are highlighted in bold.}
+\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+& & \multicolumn{2}{c}{Nominal (0\%)} & \multicolumn{2}{c}{Frequency $+$5\%}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Estimator & Test Input & Curve (\%) & Peak (\mN) & Curve (\%) & Peak (\mN)\\
+\midrule
+Training mean curve & None & 29.5429 & 231.6524 & 29.5429 & 231.6524\\
+Position-only spline & $x_{100}$ & 84.2088 & 751.9465 & 84.3257 & 753.0004\\
+Contact mechanics (100\,\Hz) & $A + x_{100}$ & 0.4551 & 3.9593 & 0.4516 & 3.8191\\
+Contact mechanics (1\,\kHz, no prior) & $A + x_{1000}$ & 0.2632 & 2.5297 & 0.2587 & 2.3815\\
+Contact mechanics (1\,\kHz\ $+$ 1.2\,\N\ prior) & $A + x_{1000}$ & 0.2163 & 2.0957 & 0.2179 & 2.0050\\
+\midrule
+Audio TCN (fixed LR, 3 seeds) & $A$ & 0.3762\,$\pm$\,0.0556 & 2.6325\,$\pm$\,0.4715 & 0.3735\,$\pm$\,0.0515 & 2.6685\,$\pm$\,0.4527\\
+Audio TCN (cosine LR, 5 seeds) & $A$ & 0.2773\,$\pm$\,0.0137 & 1.8996\,$\pm$\,0.1041 & 0.2757\,$\pm$\,0.0144 & 1.9055\,$\pm$\,0.1268\\
+Causal TCN (online, zero look-ahead, 5 seeds) & $A$ (causal) & 0.4754\,$\pm$\,0.0038 & 2.5339\,$\pm$\,0.0412 & 0.4808\,$\pm$\,0.0038 & 2.4988\,$\pm$\,0.0530\\
+Multimodal TCN (absolute $x$, 5 seeds) & $A + x_{100}$ & 0.1601\,$\pm$\,0.0098 & 1.0663\,$\pm$\,0.0666 & 0.1584\,$\pm$\,0.0080 & 1.0492\,$\pm$\,0.0620\\
+\textbf{Hybrid (100\,\Hz\ Mech.\ $+$ ResTCN, 5 seeds)} & $A + x_{100}$ & \textbf{0.0395}\,$\pm$\,\textbf{0.0008} & \textbf{0.3241}\,$\pm$\,\textbf{0.0038} & \textbf{0.0399}\,$\pm$\,\textbf{0.0008} & \textbf{0.3227}\,$\pm$\,\textbf{0.0075}\\
+\bottomrule
+\end{tabular}
+\end{table*}

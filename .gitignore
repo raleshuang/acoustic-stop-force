@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
+
+# Generated runtime data / predictions / smoke scratch
+runs/stop_force_revision/smoke/
+runs/stop_force_revision/formal/data/
+runs/stop_force_revision/formal/inverse/
+runs/stop_force_revision/formal/predictions/
+
+# LaTeX build intermediates
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.xdv

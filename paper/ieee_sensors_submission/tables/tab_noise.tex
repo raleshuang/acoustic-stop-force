@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\caption{Joint noise degradation (E5) under additive broadband $+$ harmonic servo acoustic noise ($\text{SNR}_A$) paired with Gaussian $\sigma_x=5$\,\um\ encoder noise at nominal acoustics. All models are frozen clean E1 checkpoints with fixed mechanics smoothness $10^{-5}$. Best means per condition are bold.}
+\label{tab:noise}
+\footnotesize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{2}{c}{Audio TCN (cosine LR, 5s)} & \multicolumn{2}{c}{Mechanics (100\,\Hz)} & \multicolumn{2}{c}{Hybrid (100\,\Hz\ $+$ ResTCN, 5s)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Noise Level ($\text{SNR}_A$, $\sigma_x$) & Curve (\%) & Peak (\mN) & Curve (\%) & Peak (\mN) & Curve (\%) & Peak (\mN)\\
+\midrule
+Noiseless ($\infty$, 0\,\um) & 0.2773\,$\pm$\,0.0137 & 1.8996\,$\pm$\,0.1041 & 0.4551 & 3.9593 & \textbf{0.0395}\,$\pm$\,\textbf{0.0008} & \textbf{0.3241}\,$\pm$\,\textbf{0.0038}\\
+40\,\dB\ $+$ 5\,\um & \textbf{0.3059}\,$\pm$\,\textbf{0.0155} & \textbf{2.4223}\,$\pm$\,\textbf{0.1256} & 0.7215 & 5.3984 & 0.5473\,$\pm$\,0.0070 & 3.3699\,$\pm$\,0.0727\\
+30\,\dB\ $+$ 5\,\um & \textbf{0.4811}\,$\pm$\,\textbf{0.0318} & 4.9089\,$\pm$\,0.3974 & 0.7387 & 5.5595 & 0.5948\,$\pm$\,0.0136 & \textbf{3.8259}\,$\pm$\,\textbf{0.1450}\\
+20\,\dB\ $+$ 5\,\um & 1.3066\,$\pm$\,0.0715 & 14.9961\,$\pm$\,1.1394 & 0.8691 & 6.7381 & \textbf{0.8191}\,$\pm$\,\textbf{0.0172} & \textbf{5.9600}\,$\pm$\,\textbf{0.2363}\\
+10\,\dB\ $+$ 5\,\um & 3.9144\,$\pm$\,0.9085 & 40.4067\,$\pm$\,6.6498 & \textbf{1.5672} & \textbf{12.9895} & 1.7011\,$\pm$\,0.0815 & 13.6431\,$\pm$\,0.5836\\
+\bottomrule
+\end{tabular}
+\end{table*}

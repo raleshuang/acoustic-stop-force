@@ -1,0 +1,112 @@
+{
+  "date": "2026-10-06",
+  "data_seed": 261006,
+  "development_seed": 42,
+  "groups": 256,
+  "branches": [
+    0,
+    1,
+    -1
+  ],
+  "splits": {
+    "train": 160,
+    "val_id": 16,
+    "val_combo": 16,
+    "test_id": 32,
+    "test_combo": 32
+  },
+  "held_out_amplitude_width_pairs": [
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      0
+    ]
+  ],
+  "stiffness_levels_N_m": [
+    160,
+    260,
+    420,
+    680
+  ],
+  "damping_levels_N_s_m": [
+    1.5,
+    2.5,
+    4.0,
+    6.0
+  ],
+  "amplitude_levels_N": [
+    0.4,
+    0.8,
+    1.2,
+    1.6
+  ],
+  "width_levels_s": [
+    0.012,
+    0.02,
+    0.03,
+    0.042
+  ],
+  "gap_levels_s": [
+    0.045,
+    0.075,
+    0.115,
+    0.155
+  ],
+  "mass_kg": 0.2,
+  "wall_position_m": 0.0,
+  "initial_position_m": 0.003,
+  "initial_velocity_m_s": 0.0,
+  "hand_preload_N": 1.2,
+  "duration_s": 0.5,
+  "integration_rate_Hz": 32000,
+  "trajectory_rate_Hz": 100,
+  "force_rate_Hz": 2000,
+  "audio_rate_Hz": 16000,
+  "epsilon_N": 0.08,
+  "perturbation_duration_s": 0.02,
+  "response_window_s": 0.008,
+  "t0_candidates_s": [
+    0.24,
+    0.26,
+    0.28,
+    0.3,
+    0.32,
+    0.34,
+    0.36
+  ],
+  "acoustic_frequency_prior_Hz": [
+    110,
+    180,
+    290
+  ],
+  "acoustic_hand_decay_prior_s": [
+    0.014,
+    0.021,
+    0.015
+  ],
+  "acoustic_wall_decay_prior_s": [
+    0.02,
+    0.013,
+    0.023
+  ],
+  "event_window_s": [
+    0.04,
+    0.4
+  ],
+  "force_error_scale": "training-set RMS of hand-force departure from the common preload in the fixed event window",
+  "width": 128,
+  "batch_size": 32,
+  "initial_epochs": 160,
+  "max_epochs": 320,
+  "validation_patience": 40,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.01,
+  "clip_gradient_norm": 1.0
+}

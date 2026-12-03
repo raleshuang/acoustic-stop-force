@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\caption{Deployment regime and estimator selection guide across evaluated operating conditions (4,096 paired scenarios).}
+\label{tab:guide}
+\scriptsize
+\renewcommand{\arraystretch}{0.88}
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{@{}llll>{\raggedright\arraybackslash}p{6.95cm}@{}}
+\toprule
+Operating Regime & Recommended Estimator & Best Curve & Best Peak & Physical Mechanism \& Guardrail\\
+\midrule
+Calibrated clean in-dist.\ (0\%, $+$5\%) & \textbf{Hybrid (100\,\Hz\ $+$ ResTCN)} & 0.0395\% & 0.3241\,\mN & Removes spline aliasing (11.5$\times$ vs.\ 100\,\Hz; 5.5$\times$ vs.\ 1\,\kHz+prior).\\
+Real-time causal streaming & \textbf{Causal TCN} (0 look-ahead) & 0.4754\% & 2.5339\,\mN & Zero audio look-ahead; buffering/compute excluded.\\
+Variable equilibrium preloads & \textbf{Multimodal TCN} (abs.\ $x$) & 0.4635\% & 3.0838\,\mN$^\dagger$ & Absolute $x$ restores scale without true preload/stiffness.\\
+Unseen waveforms (calibrated) & \textbf{Hybrid (100\,\Hz\ $+$ ResTCN)} & 0.1585--0.8057\% & 1.7519--8.7877\,\mN & Lowest error on all unseen shapes; physics prevents collapse.\\
+Uncalibrated acoustic drift (E4) & \textbf{Audio TCN} (nominal-only) & 1.5817--5.4858\% & 24.80--88.87\,\mN & $\sim$2$\times$ lower curve error; recalibrate via $\|A-\hat{A}_{\text{mech}}\|$.\\
+High SNR $+$ encoder noise (40--30\,\dB) & \textbf{Audio TCN} / \textbf{Hybrid} (peak) & 0.3059--0.4811\% & 2.42 / 3.83\,\mN & Audio avoids 5\,\um\ spline noise; Hybrid leads 30\,\dB\ peak.\\
+Moderate joint noise (20\,\dB\ $+$ 5\,\um) & \textbf{Hybrid (100\,\Hz\ $+$ ResTCN)} & 0.8191\% & 5.9600\,\mN & Encoder anchors slow force; ResTCN filters spline error.\\
+Severe acoustic noise (10\,\dB\ $+$ 5\,\um) & \textbf{Mechanics (100\,\Hz)} & 1.5672\% & 12.9895\,\mN & Frozen ResTCN injects 10\,\dB\ noise; gate or retrain.\\
+\bottomrule
+\multicolumn{5}{@{}l}{\scriptsize $^\dagger$Multimodal equilibrium peak MAE (100\,\Hz\ mechanics: 5.1317\,\mN); at 40/30\,\dB, Audio/Hybrid peaks are 2.4223/3.8259\,\mN.}
+\end{tabular}
+\end{table*}

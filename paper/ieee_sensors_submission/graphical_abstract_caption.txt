@@ -1,0 +1,1 @@
+A compact mechanics-plus-residual TCN recovers compliant-stop force from one passive microphone and 100 Hz kinematics (0.0395% NRMSE, 11.5x error reduction), characterizing observability, OOD duality, and noise crossover regimes.

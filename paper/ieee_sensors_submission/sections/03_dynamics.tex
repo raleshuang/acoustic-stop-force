@@ -1,0 +1,45 @@
+\section{Fixture Dynamics, Observability, and Test Protocols}
+\subsection{Axial Seating Dynamics and Interface Compliance}
+Let $x(t)$ denote workpiece compression into the compliant stop, $h(t)$ the applied pusher force, and $w(t)$ the stop reaction magnitude (Fig.~\ref{fig:fixture}a). Because industrial pneumatic or ball-screw pushers typically omit distal force cells (and drive currents mix actuator friction), $h(t)$ is treated as unmeasured during deployment, leaving only $(x,A)$ at test time. For a workpiece of mass $m=0.2$\,kg, the simulator integrates the unilateral Kelvin--Voigt contact law~\cite{hunt1975coefficient} at 32\,\kHz:
+\begin{equation}
+m\ddot{x} = h - w, \qquad w = \mathbf{1}_{x>0}\max(kx + c\dot{x}, 0),
+\label{eq:contact}
+\end{equation}
+and records stop force at 2\,\kHz\ (1,001 samples over 0.5\,s). Across scenarios, contact stiffness $k\in[160,680]$\,\N/m and damping $c\in[1.5,6.0]$\,\N\,s/m vary per press, modeling part-to-part variations in wall compliance, elastomeric pad aging, and seating alignment that force estimators to adapt to unknown $(k,c)$ on every press.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.81\columnwidth]{fig1_fixture_overview.pdf}
+\caption{Axial compliant fixture and first unperturbed test press at nominal frequencies (scenario 0). (a) Pusher force $h(t)$ and stop reaction $w(t)$ excite distinct modal paths into a single microphone $A(t)$, alongside encoder displacement $x(t)$ sampled at $f_x$. (b) Simulated $h(t)$ and $w(t)$ (peak 1.3897\,\N); gray shading (0--40\,\ms) marks the pre-scoring settling transient induced when $kx(0)\neq h(0)$. (c) Resulting zero-sum microphone mixture $A(t)$. (d) Signed estimation error ($\hat{w}-w$) over the 40--400\,\ms\ scoring window; the fixed-LR Audio TCN median-seed model (``Audio~3'' in legend; Table~\ref{tab:main}) estimated a peak of 1.3909\,\N\ versus 1.3963\,\N\ for 100\,\Hz\ mechanics.}
+\label{fig:fixture}
+\end{figure}
+
+In the baseline in-distribution benchmark, each press starts at $\dot{x}(0)=0$, $x(0)=3$\,mm, and fixed nominal preload $h_{\text{pre}}=1.2$\,\N, followed by two raised-cosine loading pulses. The first pulse begins uniformly in $[45,65]$\,\ms\ with amplitude $A_1\in[0.4,1.6]$\,\N\ and duration $D_1\in[12,42]$\,\ms; the second begins after $\Delta t\in\{45,75,115,155\}$\,\ms\ (coupled to damping and amplitude bins) with amplitude $0.8A_1$ and duration $1.15D_1$. Parameter space $(k,c,A_1,D_1)$ is partitioned into a $4^4$ stratified grid sampled uniformly across and within bins. Each scenario also supplies two perturbed presses with opposite $\pm 0.08$\,\N\ rectangular pusher-force offsets lasting 20\,\ms, applied at whichever onset $t_0\in\{0.24,0.26,\dots,0.36\}$\,s maximizes the minimum unperturbed stop reaction over the ensuing 12\,\ms. Stop force reaches zero inside the 0.04--0.40\,s scoring window in 122 of 12,288 nominal test presses (0.99\%).
+
+\subsection{Zero-Sum Acoustic Paths and Scale Observability}
+\label{sec:obs}
+Let $g_h$ and $g_w$ denote the discrete impulse responses from the pusher and stop contacts to the microphone at audio rate $f_a=16$\,\kHz\ (8,000 samples per 0.5\,s press):
+\begin{equation}
+A = g_h * [h - h(0)] + g_w * [w - w(0)],
+\label{eq:audio}
+\end{equation}
+where $*$ denotes causal discrete convolution scaled by $\Delta t_a = 1/16000$\,s. Each path sums three damped modes (Table~\ref{tab:paths}). For $\omega=2\pi f$ and $\lambda=1/\tau$, the 3,200-sample (0.2\,s) kernel at $t_n=n/16000$\,s is
+\begin{align}
+b_n &= e^{-\lambda t_n}\big[\cos(\omega t_n)-(\lambda/\omega)\sin(\omega t_n)\big],\nonumber\\
+g_n &= b_n - e^{-\lambda t_n}\frac{\sum_{j=0}^{3199} b_j}{\sum_{j=0}^{3199} e^{-\lambda t_j}}.
+\label{eq:mode}
+\end{align}
+Because $\sum_{n=0}^{3199} g_n = 0$ identically, any sustained force step yields a decaying transient with zero DC gain~\cite{yin2018measuring,latsch2024insole}.
+
+\input{tables/tab_paths}
+
+\emph{Static-equilibrium observability:} Whenever contact remains intact ($w>0$), Eq.~\eqref{eq:contact} reduces to the linear oscillator $m\ddot{x}+c\dot{x}+kx=h(t)$. If a press starts at static equilibrium $x_{\text{eq}}(0)=h_{\text{pre}}/k$ with $\dot{x}(0)=0$, then $w(0)=h_{\text{pre}}$, and the dynamic departures $\Delta x=x-x_{\text{eq}}(0)$, $\Delta w=w-h_{\text{pre}}$, and $\Delta h=h-h_{\text{pre}}$ satisfy $m\Delta\ddot{x}+c\Delta\dot{x}+k\Delta x=\Delta h(t)$. By Eq.~\eqref{eq:audio}, $A(t)$ depends solely on $(\Delta h,\Delta w)$ and is strictly invariant to $h_{\text{pre}}$; absolute stop force $w(t)=h_{\text{pre}}+\Delta w(t)$ is therefore unobservable from $A(t)$ alone under continuous linear contact. In the baseline protocol ($x(0)=3$\,mm, $h_{\text{pre}}=1.2$\,\N), absolute scale becomes recoverable from sound only because (i) $h_{\text{pre}}$ is constant across training and testing, and (ii) initial static disequilibrium $m\ddot{x}(0)=1.2-0.003k\in[-0.84,0.72]$\,\N\ excites a 0--45\,\ms\ settling transient (shaded in Fig.~\ref{fig:fixture}b--d) whose amplitude encodes $k$. Each press also supplies encoder compression $x(t)$ at $f_x=100$\,\Hz\ (51 samples) in the standard setup, and at $f_x=1$\,\kHz\ (501 samples) in high-rate encoder ablations.
+
+\subsection{Extended Robustness and Generalization Protocols (E2--E5)}
+To delineate deployment boundaries across the same 4,096 test $(k,c)$ draws, four extended suites supplement the in-distribution benchmark (E1):
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+\item \emph{Observability \& variable preload (E2):} Models are trained, calibrated, and tested under condition-matched protocols with either (E2.1) pre-window acoustic zero-masking on the first 640 samples ($t\in[0,40]$\,\ms) with fixed $h_{\text{pre}}=1.2$\,\N, or (E2.2) equilibrium initialization $x(0)=h_{\text{pre}}/k$, $\dot{x}(0)=0$ under per-scenario random preloads $h_{\text{pre}}\sim\mathcal{U}[0.8,2.0]$\,\N\ (evaluated at nominal acoustics without providing ground-truth $h_{\text{pre}}$ or $k$).
+\item \emph{Out-of-distribution pusher waveforms (E3):} Frozen dual-frequency models from E1 are evaluated at nominal acoustics on three unseen loading shapes with baseline $x(0)=3$\,mm and $h_{\text{pre}}=1.2$\,\N: a single raised-cosine pulse (onset $\mathcal{U}[80,180]$\,\ms, amplitude $\mathcal{U}[0.4,1.6]$\,\N, width $\mathcal{U}[20,60]$\,\ms); a trapezoidal ramp--hold (onset $\mathcal{U}[60,100]$\,\ms, amplitude $\mathcal{U}[0.4,1.4]$\,\N, 30\,\ms\ linear rise, 120\,\ms\ flat plateau, 30\,\ms\ linear release); and an asymmetric waveform using a 140\,\ms\ linear rise followed by a 20\,\ms\ cosine release (onset $\mathcal{U}[60,100]$\,\ms, amplitude $\mathcal{U}[0.4,1.4]$\,\N).
+\item \emph{Zero-shot acoustic path shifts (E4):} Models are trained or calibrated \emph{exclusively} on the 6,624 nominal (0\%) recordings, frozen, and tested under $+$2.5\%, $+$5.0\%, and $+$10.0\% uniform modal frequency shifts and independent per-scenario $\pm 15\%$ uniform multiplicative perturbations ($\mathcal{U}[0.85,1.15]$) to all six modal weights and six decay times, alongside the matched 0\% control (E4.0).
+\item \emph{Joint acoustic and encoder noise (E5):} Clean-trained E1 models and the 100\,\Hz\ mechanics solver (with smoothness penalty fixed at $10^{-5}$; no noise-augmented retraining or test-time tuning) are evaluated on nominal acoustics corrupted by shared zero-mean noise combining broadband white Gaussian noise ($0.7$) and random-phase servo harmonics at 120, 240, and 360\,\Hz\ ($0.3$), scaled to loading-window $\text{SNR}_A\in\{40,30,20,10\}$\,\dB\ (40--400\,\ms, 5,761 samples), paired with identical i.i.d.\ Gaussian encoder noise of standard deviation $\sigma_x=5$\,\um\ on $x(t)$.
+\end{enumerate}

@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\caption{Observability ablation at nominal frequencies (E2): absolute $w$ NRMSE (\%) vs.\ relative $\Delta w=w-w(0)$ NRMSE (\%). Audio TCN uses 3 fixed-LR seeds; Multimodal uses 5 cosine seeds; masked mechanics omits 0--40\,\ms\ sound in Eq.~\eqref{eq:objective}.}
+\label{tab:observability}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{2}{c}{Audio TCN (fixed LR, 3s)} & \multicolumn{2}{c}{Mechanics (100\,\Hz)} & \multicolumn{2}{c}{Multimodal TCN (5s)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Initial / Preload Condition & Abs.\ $w$ (\%) & Rel.\ $\Delta w$ (\%) & Abs.\ $w$ (\%) & Rel.\ $\Delta w$ (\%) & Abs.\ $w$ (\%) & Rel.\ $\Delta w$ (\%)\\
+\midrule
+Baseline ($x_0=3$\,mm, $h_{\text{pre}}=1.2$\,\N) & 0.3762\,$\pm$\,0.0556 & 0.7803\,$\pm$\,0.1532 & 0.4551 & 0.3558 & \textbf{0.1601}\,$\pm$\,\textbf{0.0098} & \textbf{0.3185}\,$\pm$\,\textbf{0.0273}\\
+Audio masked 0--40\,\ms\ ($h_{\text{pre}}=1.2$\,\N) & 0.3712\,$\pm$\,0.0056 & 0.9055\,$\pm$\,0.0271 & 0.4240 & 0.3485 & \textbf{0.1702}\,$\pm$\,\textbf{0.0112} & \textbf{0.3430}\,$\pm$\,\textbf{0.0357}\\
+Equilibrium $x_0=h_{\text{pre}}/k$, $h_{\text{pre}}\sim\mathcal{U}[0.8,2.0]$\,\N & 42.0851\,$\pm$\,0.0380 & 6.8398\,$\pm$\,0.5717 & 0.5617 & \textbf{0.3303} & \textbf{0.4635}\,$\pm$\,\textbf{0.0210} & 0.9593\,$\pm$\,0.0267\\
+\bottomrule
+\end{tabular}
+\end{table*}

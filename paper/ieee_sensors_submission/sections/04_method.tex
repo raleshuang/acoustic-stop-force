@@ -1,0 +1,41 @@
+\section{Force Estimation Methods}
+\subsection{Supervised Acoustic, Causal, and Multimodal TCNs}
+The offline Audio TCN~\cite{bai2018empirical} takes the 8,000-sample signed microphone waveform $A(t)$ divided by its training-set root-mean-square (RMS) scale $s_A$, preserving inter-press amplitude cues. Three strided 1-D convolutions downsample time by 8$\times$ (1,000 frames), followed by eight residual dilated blocks of width 96 with dilation factors $(1,2,4,8,16,32,1,2)$, a two-layer convolutional head, and linear interpolation to the 1,001-point (2\,\kHz) force grid (547,585 trainable parameters). Training targets $w(t)$ (collected in practice via a one-time calibration campaign with a temporary stop load cell removed before deployment) are standardized using training-set global mean and standard deviation. The composite loss combines four mean-squared error (MSE) terms: full record (0.35), loading window $[0.04,0.40]$\,s (0.45), loading-window peak (0.15), and first temporal differences (0.05).
+
+In the fixed-learning-rate baseline schedule, three random seeds trained with AdamW (learning rate $3\times 10^{-4}$, weight decay $10^{-4}$, batch size 64, early-stopping patience 45 after epoch 100 at $10^{-5}$ tolerance, up to 400 epochs) converged at epochs 229, 145, and 182. To reduce seed-to-seed variance across five random seeds in E1--E5, each neural model is trained for 300 epochs under cosine annealing to $10^{-6}$ with gradient norm clipping at 1.0, retaining the lowest-validation-loss checkpoint (whereas the E2 audio-only masking and equilibrium ablations retain the three-seed fixed-rate schedule for direct comparison with the baseline).
+
+To test online and kinematic extensions without changing network capacity class, we evaluate two controlled variants:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+\item \emph{Causal TCN (547,585 parameters):} Every symmetric convolution is replaced by a left-padded causal convolution of lag $(k_w-1)d$, and \texttt{GroupNorm} is replaced by per-frame channel-only normalization (\texttt{FrameNorm}) so future timestamps never enter feature statistics; frame $j$ ends at audio sample $8j$ and endpoint sample 1,000 replicates frame 999. Chunked streaming in multiples of 8 samples (0.5\,\ms) matches full-sequence output identically. Zero audio look-ahead excludes acquisition buffering and compute time.
+\item \emph{Multimodal TCN (548,017 parameters):} The first convolution accepts two channels, concatenating interpolated \emph{absolute} 100\,\Hz\ encoder compression $x(t)$ (clamped-zero initial slope, natural end curvature cubic spline on the 16\,\kHz\ grid) alongside $A(t)$, with each channel's RMS scale computed exclusively on the training split.
+\end{itemize}
+
+\subsection{Calibrated Mechanics and Residual Hybrid Estimators}
+The contact-mechanics estimator assumes known workpiece mass $m$, contact law Eq.~\eqref{eq:contact}, and nominal or shifted modal frequencies and decay times, while calibrating the six modal amplitudes offline from training tuples $(x,h,A)$ (e.g., recorded with a temporary calibration load cell) without stop-force labels $w(t)$. An integral fit of Eq.~\eqref{eq:contact} to $(x,h)$ yields training stop-force estimates, from which linear least squares identifies the six modal weights across the 6,624 nominal and 6,144 shifted training recordings.
+
+At test time (given only $x$ and $A$), displacement and velocity on the 2\,\kHz\ grid are reconstructed via cubic splines through the $N_x$ encoder samples. Bounded trust-region nonlinear least squares (initialized at $(350\,\N/\text{m},3\,\N\,\text{s}/\text{m})$, up to 35 evaluations) searches $(k,c)\in[20,1500]\,\N/\text{m}\times[0,30]\,\N\,\text{s}/\text{m}$; at each $(k,c)$, Eq.~\eqref{eq:contact} sets $\hat{w}(t)$ and inner regularized Cholesky least squares~\cite{jacquelin2003force} solves for $h_0$ and 1,000 increments $h_j$ minimizing
+\begin{align}
+J(k,c,\mathbf{h}) &= \frac{\|\hat{A}-A\|_2^2}{8000s_A^2}
++ \frac{\|\hat{x}-x\|_2^2}{N_x s_x^2} \nonumber\\
+&\quad + 10^{-5}\frac{\sum_{j=1}^{1000}(h_j-h_{j-1})^2}{s_h^2}
++ \lambda_0\frac{(h_0-h_{\text{pre}})^2}{s_h^2},
+\label{eq:objective}
+\end{align}
+where $s_A$, $s_x$, and $s_h$ are training RMS scales. The standard solver uses $N_x=51$ ($f_x=100$\,\Hz) and $\lambda_0=0$ (unconstrained $h_0$). Because pulses as brief as 12\,\ms\ span only 1.2 samples at 100\,\Hz, spline differentiation introduces aliasing errors. We therefore include two 1\,\kHz\ ($N_x=501$) mechanics ablations---an unconstrained control ($\lambda_0=0$) and a preload-regularized variant ($\lambda_0=10^{-3}$, $h_{\text{pre}}=1.2$\,\N)---plus a position-only spline control without sound. In E2.1 masking, the solver omits the zeroed first 640 acoustic samples from Eq.~\eqref{eq:objective}; in E2.2 equilibrium presses, displacement is referenced to $x(0)$ without true test preload or stiffness.
+
+To overcome 100\,\Hz\ spline aliasing without upgrading encoder hardware, we formulate the \emph{Hybrid Residual Estimator}~\cite{willard2022integrating,zeng2020tossingbot}:
+\begin{equation}
+\hat{w}_{\text{hyb}}(t) = \hat{w}_{\text{mech}}(t) + \Delta\hat{w}_{\text{TCN}}\big(A, A - \hat{A}_{\text{mech}}\big)(t),
+\label{eq:hybrid}
+\end{equation}
+where $\hat{w}_{\text{mech}}$ and acoustic reconstruction $\hat{A}_{\text{mech}}$ come from the standard 100\,\Hz\ mechanics solver, and $\Delta\hat{w}_{\text{TCN}}$ is a compact width-32 residual TCN with only 71,665 parameters (7.6$\times$ smaller than the standalone Audio TCN). Both audio and acoustic-residual channels share training RMS scale $s_A$, and target $w-\hat{w}_{\text{mech}}$ is standardized on the training set. Feeding residual $A-\hat{A}_{\text{mech}}$ exposes unmodeled 100\,\Hz\ discretization transients directly to the lightweight network.
+
+\section{Dataset and Evaluation Metrics}
+The dataset comprises 2,208 training scenarios (160 initial nominal scenarios providing 480 recordings plus 2,048 stratified scenarios providing three presses at both nominal and $+$5\% frequencies, totaling 6,624 nominal, 6,144 shifted, and 12,768 combined recordings), 256 validation scenarios (768 per condition), and 4,096 held-out test scenarios (12,288 presses per condition). All three perturbation branches and frequency versions of a scenario remain in the same split.
+
+Scoring covers the $|\mathcal{W}|=721$ samples in $\mathcal{W}=[0.04,0.40]$\,s using curve NRMSE (\%) and peak MAE (\mN):
+\begin{equation}
+\NRMSE = \frac{100}{s_w}\sqrt{\frac{1}{|\mathcal{W}|}\sum_{t\in\mathcal{W}}\big(\hat{w}(t)-w(t)\big)^2},
+\label{eq:metric}
+\end{equation}
+where $s_w=0.7221055627$\,\N\ (1\% NRMSE equals 7.221\,\mN\ RMSE). For E2 relative-force comparisons ($\Delta w$), each estimator subtracts its own 0\,\ms\ prediction $\hat{w}(0)$ against $w(t)-w(0)$ without ground-truth initial alignment. Press scores are averaged within each scenario, then equally across all 4,096 test scenarios, and finally across random seeds (reporting cross-seed sample standard deviation). Scenario-level sampling uncertainty is quantified via 20,000-draw paired bootstrap 95\% confidence intervals (CIs) keeping all models and branches of a drawn scenario together. Bounded nonlinear least squares in Eq.~\eqref{eq:objective} converged on all training, validation, and test presses across every protocol.
